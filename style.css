@@ -102,3 +102,59 @@ footer{color:var(--muted);font-size:.875rem}
 }
 
 footer {border-top:1px solid var(--line);background:#f6f9fc}
+
+/* SeeChem's monochrome research layout. */
+:root {
+  --ink: #111214;
+  --muted: #54575c;
+  --teal: #1749ae;
+  --line: #cfd1d3;
+  --paper: #fff;
+  --wash: #f4f4f3;
+  font-family: "Geist", "Helvetica Neue", Arial, sans-serif;
+}
+.wrap { width: min(1160px, calc(100% - 4rem)); }
+header, footer { background: var(--paper); }
+.nav { min-height: 4rem; }
+.wordmark span, .credits sup, .eyebrow, .result-feature strong { color: var(--ink); }
+nav a { color: var(--muted); font-weight: 500; }
+nav a:hover { color: var(--ink); text-decoration: underline; }
+.hero { background: var(--paper); }
+.hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3rem, 6vw, 5.25rem); }
+h1, h2 { font-family: inherit; }
+h1 { font-size: clamp(4rem, 10vw, 8.25rem); font-weight: 650; letter-spacing: -.075em; }
+h2 { max-width: 22ch; font-weight: 625; }
+.subtitle { max-width: 28ch; font-weight: 500; }
+.eyebrow { font: 600 .76rem/1.4 ui-monospace, monospace; letter-spacing: .09em; }
+.button, .overview, .stats, pre, .molecule { border-radius: 0; border-color: var(--line); }
+.button:hover { background: var(--wash); }
+.primary { border-color: var(--ink); }
+.primary:hover { background: #2b2e32; }
+.molecule { background: #fafafa; box-shadow: none; }
+.credits { color: var(--ink); }
+.stats, pre { background: var(--wash); }
+.stages { gap: 0; border: 1px solid var(--line); }
+.stages li { background: #fff; border-top: 0; }
+.stages li + li { border-left: 1px solid var(--line); }
+.stages li::before { display: block; margin-bottom: .35rem; color: var(--muted); font-family: ui-monospace, monospace; }
+.result-feature { border-left-color: var(--ink); }
+.citation { text-align: left; }
+.dataset-popover:not(:defined), .dataset-popover:defined ui-popover-content[hidden] { display: none; }
+.dataset-fallback:has(+ .dataset-popover:defined) { display: none; }
+ui-popover-trigger { display: contents; }
+ui-popover-content {
+  display: grid;
+  gap: .65rem;
+  z-index: 2;
+  padding: 1rem;
+  border: 1px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+}
+ui-popover-title { font-weight: 650; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 2rem); }
+  .hero-grid { grid-template-columns: 1fr; }
+  .stages li + li { border-left: 0; border-top: 1px solid var(--line); }
+}
