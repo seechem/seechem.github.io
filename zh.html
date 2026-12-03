@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SeeChem 是面向视觉语言模型的三维化学推理诊断基准，论文已被 AAAI 2027 录用。">
+<title>SeeChem | AAAI 2027</title>
+<link rel="stylesheet" href="style.css?v=bilingual-theme-logo">
+<script type="module" src="https://ui-sdk.dev/web@0/popover.js"></script>
+<link rel="alternate" hreflang="en" href="https://seechem.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://seechem.github.io/zh.html">
+</head>
+<body>
+<header><div class="wrap nav"><a class="wordmark" href="#top"><img src="assets/seechem-logo.svg" alt="SeeChem"></a><nav aria-label="主导航"><a href="#benchmark">基准设计</a><a href="#results">实验结果</a><a href="#resources">资源</a><a class="language-switch" href="./" hreflang="en" lang="en">English</a><button type="button" class="theme-toggle" aria-pressed="false" hidden>深色模式</button></nav></div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid">
+<div><p class="eyebrow">AAAI 2027 · 主技术赛道</p>
+<h1 class="hero-logo"><img src="assets/seechem-logo.svg" alt="SeeChem"></h1>
+<p class="subtitle">视觉语言模型三维化学推理诊断基准</p>
+<div class="actions"><a class="button primary" href="assets/seechem-paper.pdf">阅读论文</a><a class="button dataset-fallback" href="#resources">数据集</a>
+<ui-popover class="dataset-popover">
+  <ui-popover-trigger><button type="button" class="button">数据集 <span aria-hidden="true">⌄</span></button></ui-popover-trigger>
+  <ui-popover-content>
+    <ui-popover-title>数据集访问</ui-popover-title>
+    <a href="https://huggingface.co/datasets/AI4Chem-Research/SeeChem">Hugging Face 数据集 ↗</a>
+    <a href="https://github.com/seechem/SeeChem/releases/tag/evaluation-data">评测包 ↗</a>
+  </ui-popover-content>
+</ui-popover><a class="button" href="https://github.com/seechem/SeeChem">代码</a></div>
+</div>
+<figure class="hero-figure"><div class="molecule"><img src="assets/molecule.png" alt="SeeChem 论文中带原子标注的分子构象"></div><figcaption>SeeChem 分子构象示例</figcaption></figure>
+</div></div>
+<div class="wrap">
+<section class="credits" aria-label="作者">
+<p>Mingxian Li<sup>1,†</sup>, Kun Xiang<sup>1,†</sup>, Xiao Dong<sup>2,†,*</sup>, Haoyuan Li<sup>1</sup>, Zhao Zhen-Hua<sup>3</sup>, Jingbin Tan<sup>1</sup>, Terry Jingchen Zhang<sup>4</sup>, Haiyang Hu<sup>1</sup>, Yangle Fang<sup>5</sup>, Kunkun Liu<sup>5</sup>, Changzheng Zhang<sup>5</sup>, Dandan Tu<sup>5,*</sup>, Xiaodan Liang<sup>1,6,*</sup></p>
+<p class="meta"><sup>1</sup> 中山大学 · <sup>2</sup> 山东师范大学 · <sup>3</sup> 南洋理工大学 · <sup>4</sup> 牛津大学 · <sup>5</sup> 华为技术有限公司 · <sup>6</sup> 鹏城实验室</p>
+<p class="meta">† 共同贡献 · * 通讯作者</p>
+</section>
+<dl class="stats"><div><dt>题目</dt><dd>5,421</dd></div><div><dt>分子母体</dt><dd>320</dd></div><div><dt>推理任务</dt><dd>5</dd></div><div><dt>参评模型</dt><dd>13</dd></div></dl>
+<section id="benchmark" class="section">
+<p class="eyebrow">基准设计</p><h2>三维化学推理在哪一步出错？</h2>
+<p class="intro">SeeChem 围绕同一分子构造多道题，分别考查模型能否识别相关空间关系、应用化学规则，并综合两者得出答案。</p>
+<ol class="stages">
+<li data-stage="阶段 1"><h3>识别空间关系</h3><p>从分子的渲染视图中读出解题所需的几何信息。</p></li>
+<li data-stage="阶段 2"><h3>应用化学规则</h3><p>运用该题所需的化学原理。</p></li>
+<li data-stage="阶段 3"><h3>综合推理</h3><p>结合几何证据与化学规则得出结论。</p></li>
+</ol>
+<figure class="overview"><a href="assets/benchmark.pdf"><img src="assets/benchmark.svg" alt="SeeChem 基准构成、同分子母体的诊断阶段与数据构建流程" loading="lazy"></a><figcaption>基准构成与数据构建流程。点击图片可打开原始 PDF。</figcaption></figure>
+<div class="families"><div><h3>立体化学推理</h3><p>CIP 优先级与 Re/Si 面判定。</p></div><div><h3>构象与反应几何</h3><p>扭转偏好、E2 反式共平面几何与 Bürgi–Dunitz 进攻几何。</p></div></div>
+</section>
+<section id="results" class="section results">
+<p class="eyebrow">论文结果</p><h2>空间关系识别是首个瓶颈</h2>
+<p class="intro">论文的分阶段分析显示，多数推理链首先在识别空间关系时出错。即使正确识别了空间关系并应用了相应规则，模型仍可能得出错误的最终答案。</p>
+<div class="result-feature"><strong>25.51%</strong><div><h3>Qwen3-VL-32B</h3><p>在参评的 11 个开源模型中，总体准确率最高。总体准确率按全部 5,421 道题中答对的比例计算。</p></div></div>
+<p class="meta">来源为 SeeChem 终稿中的实验与诊断分析。 <a href="assets/seechem-paper.pdf">查看论文评测</a>.</p>
+</section>
+<section id="resources" class="section">
+<p class="eyebrow">资源</p><h2>论文、数据集与评测代码</h2>
+<p class="intro">发布准备期间，数据集和代码仓库需获得项目方授权后访问。</p>
+<div class="actions"><a class="button primary" href="assets/seechem-paper.pdf">终稿 PDF</a><a class="button" href="https://huggingface.co/datasets/AI4Chem-Research/SeeChem">Hugging Face</a><a class="button" href="https://github.com/seechem/SeeChem">GitHub</a></div>
+</section>
+<section class="citation" aria-labelledby="citation-title">
+<h2 id="citation-title">BibTeX</h2><p class="meta">引用信息来自论文终稿。</p>
+<pre id="bibtex">@inproceedings{li2027seechem,
+  title = {{SeeChem}: A Diagnostic Benchmark for {3D} Chemical
+           Reasoning in Vision-Language Models},
+  author = {Li, Mingxian and Xiang, Kun and Dong, Xiao and Li, Haoyuan
+            and Zhao, Zhen-Hua and Tan, Jingbin and Zhang, Terry Jingchen
+            and Hu, Haiyang and Fang, Yangle and Liu, Kunkun
+            and Zhang, Changzheng and Tu, Dandan and Liang, Xiaodan},
+  booktitle = {AAAI Conference on Artificial Intelligence},
+  year = {2027}
+}</pre>
+<button class="button" id="copy" type="button" hidden>复制 BibTeX</button><span class="copy-status" role="status" id="copy-status"></span>
+</section>
+<ul class="affiliations" id="affiliations" aria-label="作者单位">
+  <li><a class="affiliation-mark" href="https://www.sysu.edu.cn/"><img src="assets/affiliations/sysu.svg" alt="中山大学"></a></li>
+  <li><a class="affiliation-mark" href="https://www.sdnu.edu.cn/"><img class="affiliation-logo-sdnu" src="assets/affiliations/sdnu.svg" alt="山东师范大学"></a></li>
+  <li><a class="affiliation-mark" href="https://www.ntu.edu.sg/"><img src="assets/affiliations/ntu.png?v=2" alt="南洋理工大学"></a></li>
+  <li><a class="affiliation-mark" href="https://www.ox.ac.uk/"><img class="affiliation-logo-square" src="assets/affiliations/oxford.svg" alt="牛津大学"></a></li>
+  <li><a class="affiliation-mark" href="https://www.huawei.com/en/"><img src="assets/affiliations/huawei.png" alt="华为技术有限公司"></a></li>
+  <li><a class="affiliation-mark" href="https://www.pcl.ac.cn/"><img class="affiliation-logo-square" src="assets/affiliations/pcl.png" alt="鹏城实验室"></a></li>
+</ul>
+</div>
+</main>
+<footer><div class="wrap nav"><span class="wordmark"><img src="assets/seechem-logo.svg" alt="SeeChem"></span><span>AAAI 2027 · 主技术赛道</span></div></footer>
+<script src="site.js?v=bilingual-theme-logo" defer></script>
+</body></html>

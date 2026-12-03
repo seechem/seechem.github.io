@@ -158,3 +158,51 @@ ui-popover-title { font-weight: 650; }
   .hero-grid { grid-template-columns: 1fr; }
   .stages li + li { border-left: 0; border-top: 1px solid var(--line); }
 }
+
+.language-switch { border-inline-start: 1px solid var(--line); padding-inline-start: .75rem; white-space: nowrap; }
+:lang(zh-CN) { font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+html[lang="zh-CN"] :is(.subtitle, h2, h3) { letter-spacing: normal; line-break: strict; }
+html[lang="zh-CN"] .subtitle { max-width: 19em; text-wrap: balance; }
+html[lang="zh-CN"] h2 { max-width: 18em; text-wrap: balance; }
+html[lang="zh-CN"] .stages li::before { content: attr(data-stage); }
+:lang(zh-CN) pre { font-family: ui-monospace, monospace; }
+
+.theme-toggle {
+  font: inherit;
+  font-size: .875rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: .15rem .45rem;
+  cursor: pointer;
+}
+.theme-toggle[aria-pressed="true"] { background: var(--wash); }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f3f4f5;
+  --muted: #b9bdc4;
+  --teal: #9cbdff;
+  --line: #52565e;
+  --paper: #17181b;
+  --wash: #23262b;
+}
+:root[data-theme="dark"] :is(.button, .stages li, ui-popover-content) { background: var(--paper); }
+:root[data-theme="dark"] .button:hover { background: var(--wash); }
+:root[data-theme="dark"] .primary { background: var(--ink); color: var(--paper); }
+:root[data-theme="dark"] :is(.overview, .molecule) { background: #fff; }
+:root[data-theme="dark"] .overview figcaption { color: #54575c; }
+@media (max-width: 520px) {
+  .nav { padding-block: .65rem; align-items: flex-start; }
+  nav { justify-content: flex-end; align-items: center; }
+}
+
+.wordmark img { width: clamp(6rem, 13vw, 9rem); }
+.hero-logo { margin: 0; }
+.hero-logo img { max-width: 38rem; }
+:root[data-theme="dark"] .wordmark img { filter: drop-shadow(0 0 1px #ffffff45); }
+
+:root[data-theme="dark"] .button.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+:root[data-theme="dark"] .button.primary:hover { background: #dfe2e6; }
