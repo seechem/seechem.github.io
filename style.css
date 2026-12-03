@@ -54,3 +54,46 @@ pre{padding:1rem;background:#f4f8fa;border:1px solid var(--line);border-radius:.
 .copy-status{margin-left:.75rem;color:var(--teal)}
 footer{color:var(--muted);font-size:.875rem}
 @media(max-width:720px){.wrap{width:calc(100% - 2rem)}.hero-grid{grid-template-columns:1fr;padding-block:3rem}.molecule{min-height:0;padding:1.1rem}.molecule img{max-width:210px}.stages,.families{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.result-feature{align-items:flex-start;flex-direction:column;gap:.75rem}.nav{gap:.75rem}nav a{font-size:.875rem}}
+
+.affiliations {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:1rem;
+  margin:1.25rem 0 1rem;
+  padding:1.25rem 0;
+  border-block:1px solid var(--line);
+  list-style:none;
+}
+.affiliations li {
+  display:grid;
+  grid-template-rows:4.75rem auto;
+  gap:.65rem;
+  text-align:center;
+  font-size:.875rem;
+  line-height:1.35;
+}
+.affiliation-mark {
+  display:grid;
+  place-items:center;
+  min-width:0;
+}
+.affiliation-mark img {
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:3.6rem;
+}
+.affiliation-mark .affiliation-logo-square {
+  max-height:4.5rem;
+}
+.affiliation-mark .affiliation-logo-sdnu {
+  padding:.35rem;
+  background:#173554;
+  border-radius:.25rem;
+}
+@media(max-width:900px) {
+  .affiliations {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:480px) {
+  .affiliations {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
