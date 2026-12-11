@@ -30,9 +30,9 @@
 </div></div>
 <div class="wrap">
 <section class="credits" aria-label="Authors">
-<p>Mingxian Li<sup>1,†</sup>, Kun Xiang<sup>1,†</sup>, Xiao Dong<sup>2,†,*</sup>, Haoyuan Li<sup>1</sup>, Zhen-Hua Zhao<sup>3</sup>, Jingbin Tan<sup>1</sup>, Terry Jingchen Zhang<sup>4</sup>, Haiyang Hu<sup>1</sup>, Yangle Fang<sup>5</sup>, Kunkun Liu<sup>5</sup>, Changzheng Zhang<sup>5</sup>, Dandan Tu<sup>5,*</sup>, Xiaodan Liang<sup>1,6,*</sup></p>
+<p>Mingxian Li<sup>1,*</sup>, Kun Xiang<sup>1,*</sup>, Xiao Dong<sup>2,*,†</sup>, Haoyuan Li<sup>1</sup>, Zhen-Hua Zhao<sup>3</sup>, Jingbin Tan<sup>1</sup>, Terry Jingchen Zhang<sup>4</sup>, Haiyang Hu<sup>5</sup>, Yangle Fang<sup>5</sup>, Kunkun Liu<sup>5</sup>, Changzheng Zhang<sup>5</sup>, Dandan Tu<sup>5,†</sup>, Xiaodan Liang<sup>1,6,†</sup></p>
 <p class="meta"><sup>1</sup> Sun Yat-sen University · <sup>2</sup> Shandong Normal University · <sup>3</sup> Nanyang Technological University · <sup>4</sup> University of Oxford · <sup>5</sup> Huawei Technologies Co., Ltd. · <sup>6</sup> Peng Cheng Laboratory</p>
-<p class="meta">† Equal contribution · * Corresponding authors</p>
+<p class="meta">* Equal contribution · † Corresponding authors</p>
 </section>
 <dl class="stats"><div><dt>Questions</dt><dd>5,421</dd></div><div><dt>Molecular parents</dt><dd>320</dd></div><div><dt>Reasoning tasks</dt><dd>5</dd></div><div><dt>Models evaluated</dt><dd>13</dd></div></dl>
 <section id="benchmark" class="section">
@@ -49,7 +49,7 @@
 <section id="results" class="section results">
 <p class="eyebrow">Paper results</p><h2>Spatial identification is the first bottleneck</h2>
 <p class="intro">In the paper’s stage-wise analysis, most reasoning chains fail first at spatial-relation identification. Models also struggle to reach a correct final answer after correctly identifying spatial relations and applying the relevant rule.</p>
-<div class="result-feature"><strong>25.60%</strong><div><h3>Qwen3-VL-32B</h3><p>Highest overall accuracy among the 11 open-source models evaluated. Overall accuracy is the percentage of all 5,421 questions answered correctly.</p></div></div>
+<div class="result-feature"><strong>25.60%</strong><div><h3>Qwen3-VL-32B</h3><p>Highest overall strict accuracy among the 11 open-source models evaluated. The score is the share of all 5,421 questions answered correctly, counting only responses that meet the output specification and match every required field.</p></div></div>
 <p class="meta">Source: <a href="https://arxiv.org/pdf/2612.14655v1#page=6">Table 2 of SeeChem arXiv v1</a>.</p>
 </section>
 <section id="resources" class="section">
@@ -58,7 +58,7 @@
 <div class="actions"><a class="button" href="https://arxiv.org/abs/2612.14655">Paper (arXiv)</a><a class="button" href="https://huggingface.co/datasets/AI4Chem-Research/SeeChem">Hugging Face</a><a class="button" href="https://github.com/seechem/SeeChem">GitHub</a></div>
 </section>
 <section class="citation" aria-labelledby="citation-title">
-<h2 id="citation-title">BibTeX</h2><p class="meta">Citation for the arXiv preprint.</p>
+<h2 id="citation-title">BibTeX</h2><p class="meta">Citation for the arXiv preprint, with the paper’s equal-contribution note.</p>
 <pre id="bibtex">@misc{li2026seechemdiagnosticbenchmark3d,
       title={SeeChem: A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language Models},
       author={Mingxian Li and Kun Xiang and Xiao Dong and Haoyuan Li and Zhen-Hua Zhao and Jingbin Tan and Terry Jingchen Zhang and Haiyang Hu and Yangle Fang and Kunkun Liu and Changzheng Zhang and Dandan Tu and Xiaodan Liang},
@@ -67,6 +67,7 @@
       archivePrefix={arXiv},
       primaryClass={cs.CV},
       url={https://arxiv.org/abs/2612.14655},
+      note={Mingxian Li, Kun Xiang, and Xiao Dong contributed equally.},
 }</pre>
 <button class="button" id="copy" type="button" hidden>Copy BibTeX</button><span class="copy-status" role="status" id="copy-status"></span>
 </section>
